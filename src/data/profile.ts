@@ -1,0 +1,23 @@
+import type { Profile } from './types';
+
+export const profile: Profile = {
+  name: 'Bryan Gómez',
+  fullName: 'Bryan René Gómez Gómez',
+  role: {
+    es: 'Desarrollador fullstack, con foco en backend',
+    en: 'Fullstack developer, focused on backend',
+  },
+  location: {
+    es: 'Totonicapán, Guatemala',
+    en: 'Totonicapán, Guatemala',
+  },
+  intro: {
+    es: 'Construyo backends con NestJS y Java: microservicios, APIs y las bases de datos que hay detrás. Hoy trabajo en Geducar, una plataforma para colegios, y antes desarrollé con .NET para el sector bancario.',
+    en: 'I build backends with NestJS and Java: microservices, APIs and the databases behind them. Today I work on Geducar, a platform for schools; before that I built .NET applications for the banking sector.',
+  },
+  photo: 'profile.jpg',
+  email: 'brgg13@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/brgg13/',
+  github: 'https://github.com/BryanGmz',
+  cv: 'cv/Bryan-Gomez-CV.pdf',
+};

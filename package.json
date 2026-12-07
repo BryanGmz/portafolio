@@ -1,0 +1,28 @@
+{
+  "name": "portafolio",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BryanGmz/portafolio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BryanGmz/portafolio/issues"
+  },
+  "homepage": "https://github.com/BryanGmz/portafolio#readme",
+  "dependencies": {
+    "@fontsource/schibsted-grotesk": "^5.3.1",
+    "astro": "^5.18.2"
+  },
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  }
+}

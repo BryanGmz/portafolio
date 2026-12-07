@@ -1,0 +1,95 @@
+---
+import type { Lang } from '../data/types';
+import { ui } from '../i18n/ui';
+import { profile } from '../data/profile';
+import Avatar from './Avatar.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="hero wrap">
+  <Avatar />
+  <div class="hero__text">
+    <h1 class="hero__name">{profile.name}</h1>
+    <p class="hero__role">{profile.role[lang]}</p>
+    <p class="hero__intro">{profile.intro[lang]}</p>
+    <div class="hero__actions">
+      <a class="btn btn--solid" href={`mailto:${profile.email}`}>{t.writeMe}</a>
+      {
+        profile.cv && (
+          <a class="btn" href={`${base}/${profile.cv}`} download>
+            {t.downloadCv}
+          </a>
+        )
+      }
+      <span class="hero__links">
+        <a href={profile.github} rel="me">GitHub</a>
+        <a href={profile.linkedin} rel="me">LinkedIn</a>
+      </span>
+    </div>
+    <p class="hero__place">{profile.location[lang]}</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 1.75rem;
+    padding-block: clamp(3rem, 9vw, 6.5rem) clamp(3rem, 7vw, 5rem);
+  }
+
+  .hero__name {
+    font-size: var(--step-hero);
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .hero__role {
+    margin-top: 0.75rem;
+    font-size: var(--step-1);
+    font-weight: 500;
+    color: var(--jade);
+  }
+
+  .hero__intro {
+    margin-top: 1.25rem;
+    max-width: 56ch;
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 2rem;
+  }
+
+  .hero__links {
+    display: inline-flex;
+    gap: 1.25rem;
+    margin-left: 0.25rem;
+    font-weight: 500;
+  }
+
+  .hero__place {
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+</style>

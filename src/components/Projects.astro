@@ -1,0 +1,192 @@
+---
+import { tr, type Lang } from '../data/types';
+import { ui } from '../i18n/ui';
+import { earlier, featured } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section id="proyectos" class="section">
+  <div class="wrap section__grid">
+    <div>
+      <h2 class="section__title">{t.projects}</h2>
+    </div>
+    <div>
+      <p class="lede">{t.projectsIntro}</p>
+
+      <ol class="projects" role="list">
+        {
+          featured.map((p) => (
+            <li class="project" id={p.slug}>
+              <div class="project__head">
+                <h3 class="project__name">{tr(p.name, lang)}</h3>
+                <p class="project__meta">
+                  {p.year}, {(p.team ? t.team : t.solo).toLowerCase()}
+                </p>
+              </div>
+              <p class="project__summary">{p.summary[lang]}</p>
+              <div class="project__links">
+                {p.demo && (
+                  <a class="btn btn--solid" href={p.demo}>
+                    {t.demo}
+                  </a>
+                )}
+                {p.code && (
+                  <a class="btn" href={p.code}>
+                    {t.code}
+                  </a>
+                )}
+              </div>
+              <details class="project__details">
+                <summary>{t.openDetails}</summary>
+                <div class="project__more">
+                  {p.myPart && (
+                    <p>
+                      <strong>{t.myPart}.</strong> {p.myPart[lang]}
+                    </p>
+                  )}
+                  {p.details.length > 0 && (
+                    <ul>
+                      {p.details.map((d) => (
+                        <li>{d[lang]}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <p class="stack">{p.stack.join(', ')}</p>
+                </div>
+              </details>
+            </li>
+          ))
+        }
+      </ol>
+
+      <h3 class="earlier__title">{t.earlier}</h3>
+      <ul class="earlier" role="list">
+        {
+          earlier.map((p) => (
+            <li class="earlier__item">
+              <div class="earlier__head">
+                {p.code ? <a href={p.code}>{tr(p.name, lang)}</a> : <span>{tr(p.name, lang)}</span>}
+                <span class="earlier__meta">
+                  {p.year}, {(p.team ? t.team : t.solo).toLowerCase()}
+                </span>
+              </div>
+              <p>{p.summary[lang]}</p>
+              <p class="stack">{p.stack.join(', ')}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects {
+    list-style: none;
+    padding: 0;
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .project {
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+
+  .project__name {
+    font-size: var(--step-2);
+  }
+
+  .project__meta {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .project__summary {
+    margin-top: 0.75rem;
+    max-width: 62ch;
+  }
+
+  .project__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .project__details {
+    margin-top: 1.25rem;
+  }
+
+  .project__details summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--jade);
+    width: fit-content;
+  }
+
+  .project__more {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--jade-soft);
+    max-width: 64ch;
+  }
+
+  .project__more ul {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.1rem;
+  }
+
+  .project__more li::marker {
+    color: var(--jade);
+  }
+
+  .earlier__title {
+    margin-top: 3rem;
+    font-size: var(--step-1);
+  }
+
+  .earlier {
+    list-style: none;
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .earlier__item {
+    display: grid;
+    gap: 0.35rem;
+    max-width: 64ch;
+  }
+
+  .earlier__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    font-weight: 700;
+  }
+
+  .earlier__meta {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+</style>

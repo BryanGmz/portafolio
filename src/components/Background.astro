@@ -1,0 +1,142 @@
+---
+import { tr, type Lang } from '../data/types';
+import { ui } from '../i18n/ui';
+import { certifications, education, languages, skills } from '../data/background';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section id="formacion" class="section">
+  <div class="wrap section__grid">
+    <h2 class="section__title">{t.background}</h2>
+    <div class="bg">
+      <div class="bg__block">
+        <h3 class="bg__heading">{t.skills}</h3>
+        <dl class="skills">
+          {
+            skills.map((g) => (
+              <div class="skills__row">
+                <dt>{g.name[lang]}</dt>
+                <dd>{g.items.map((i) => tr(i, lang)).join(', ')}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="bg__cols">
+        <div class="bg__block">
+          <h3 class="bg__heading">{t.education}</h3>
+          <ul class="studies" role="list">
+            {
+              education.map((s) => (
+                <li>
+                  <p class="studies__title">{s.title[lang]}</p>
+                  <p class="studies__meta">{s.place}</p>
+                  <p class="studies__meta">{s.when[lang]}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="bg__block">
+          <h3 class="bg__heading">{t.certifications}</h3>
+          <ul class="studies" role="list">
+            {
+              certifications.map((s) => (
+                <li>
+                  <p class="studies__title">{s.title[lang]}</p>
+                  <p class="studies__meta">
+                    {s.place}, {s.when[lang]}
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+
+          <h3 class="bg__heading bg__heading--spaced">{t.languages}</h3>
+          <ul class="studies" role="list">
+            {languages.map((l) => <li>{l[lang]}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bg {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .bg__cols {
+    display: grid;
+    gap: 3rem;
+  }
+
+  @media (min-width: 48rem) {
+    .bg__cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .bg__heading {
+    font-size: var(--step-1);
+  }
+
+  .bg__heading--spaced {
+    margin-top: 2.5rem;
+  }
+
+  .skills {
+    margin: 1.25rem 0 0;
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+
+  .skills__row {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (min-width: 40rem) {
+    .skills__row {
+      grid-template-columns: 11rem 1fr;
+      gap: 1rem;
+    }
+  }
+
+  .skills dt {
+    font-weight: 500;
+    color: var(--jade);
+  }
+
+  .skills dd {
+    margin: 0;
+  }
+
+  .studies {
+    list-style: none;
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 1.25rem;
+  }
+
+  .studies__title {
+    font-weight: 500;
+  }
+
+  .studies__meta {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+</style>

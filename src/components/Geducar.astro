@@ -1,0 +1,230 @@
+---
+import type { Lang } from '../data/types';
+import { ui } from '../i18n/ui';
+import { geducarNodes } from '../data/experience';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const byId = Object.fromEntries(geducarNodes.map((n) => [n.id, n]));
+
+// Capas del diagrama, de arriba (lo que ve el usuario) hacia abajo (los datos).
+const layers = [
+  { name: t.layers.clients, nodes: ['apps'] },
+  { name: t.layers.edge, nodes: ['lb'] },
+  { name: t.layers.services, nodes: ['auth', 'services', 'queues', 'legacy'] },
+  { name: t.layers.data, nodes: ['sql', 'docs', 'search'] },
+];
+const initial = 'services';
+---
+
+<div class="geducar" data-geducar>
+  <h3 class="geducar__title">{t.geducarTitle}</h3>
+  <p class="geducar__intro">{t.geducarIntro}</p>
+
+  <div class="geducar__body">
+    <div class="diagram" role="group" aria-label={t.geducarTitle}>
+      {
+        layers.map((layer) => (
+          <div class="diagram__layer">
+            <span class="diagram__name">{layer.name}</span>
+            <div class="diagram__nodes">
+              {layer.nodes.map((id) => {
+                const node = byId[id];
+                return (
+                  <button
+                    type="button"
+                    class="node"
+                    data-node={id}
+                    aria-pressed={id === initial ? 'true' : 'false'}
+                    aria-controls={`panel-${id}`}
+                  >
+                    <span class="node__label">{node.label[lang]}</span>
+                    {node.tech && <span class="node__tech">{node.tech}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="detail" aria-live="polite">
+      {
+        geducarNodes.map((node) => (
+          <div id={`panel-${node.id}`} class:list={['detail__panel', { 'is-active': node.id === initial }]} data-panel={node.id}>
+            <p class="detail__label">{node.label[lang]}</p>
+            {node.tech && <p class="detail__tech">{node.tech}</p>}
+            <p class="detail__body">{node.body[lang]}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-geducar]').forEach((root) => {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-node]');
+    const panels = root.querySelectorAll<HTMLElement>('[data-panel]');
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const id = button.dataset.node;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === id));
+        // En pantallas angostas el detalle queda debajo: lo acerca si no se ve.
+        const active = root.querySelector<HTMLElement>('.detail');
+        if (active && window.innerWidth < 1024) {
+          const box = active.getBoundingClientRect();
+          if (box.bottom > window.innerHeight) {
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            active.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+          }
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .geducar {
+    margin-top: 2.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+  }
+
+  .geducar__title {
+    font-size: var(--step-1);
+  }
+
+  .geducar__intro {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    max-width: 58ch;
+  }
+
+  .geducar__body {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  @media (min-width: 64rem) {
+    .geducar__body {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  /* Diagrama: una línea vertical une las capas, como el recorrido de una petición. */
+  .diagram {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .diagram::before {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    bottom: 1.5rem;
+    left: 50%;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, var(--jade) 0 6px, transparent 6px 11px);
+    opacity: 0.55;
+  }
+
+  .diagram__layer {
+    position: relative;
+    display: grid;
+    gap: 0.4rem;
+    justify-items: center;
+  }
+
+  .diagram__name {
+    justify-self: start;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    background: var(--surface);
+    padding-right: 0.5rem;
+  }
+
+  .diagram__nodes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .node {
+    position: relative;
+    display: grid;
+    gap: 0.1rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.85rem;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-s);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .node:hover {
+    border-color: var(--jade);
+  }
+
+  .node[aria-pressed='true'] {
+    border-color: var(--jade);
+    background: var(--jade-soft);
+  }
+
+  .node__label {
+    font-size: var(--step--1);
+    font-weight: 500;
+  }
+
+  .node__tech {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .detail {
+    min-height: 9rem;
+    padding: 1.25rem;
+    border-left: 3px solid var(--jade);
+    background: var(--paper);
+    border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  }
+
+  .detail__panel {
+    display: none;
+  }
+
+  .detail__panel.is-active {
+    display: block;
+  }
+
+  .detail__label {
+    font-weight: 700;
+    font-size: var(--step-1);
+  }
+
+  .detail__tech {
+    color: var(--jade);
+    font-size: var(--step--1);
+    font-weight: 500;
+  }
+
+  .detail__body {
+    margin-top: 0.75rem;
+    max-width: 48ch;
+  }
+</style>

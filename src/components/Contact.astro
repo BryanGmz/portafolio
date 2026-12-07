@@ -1,0 +1,89 @@
+---
+import type { Lang } from '../data/types';
+import { ui } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+---
+
+<footer id="contacto" class="contact">
+  <div class="wrap">
+    <h2 class="contact__title">{t.contactTitle}</h2>
+    <p class="contact__body">{t.contactBody}</p>
+    <a class="contact__mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <p class="contact__links">
+      <a href={profile.linkedin} rel="me">LinkedIn</a>
+      <a href={profile.github} rel="me">GitHub</a>
+    </p>
+    <p class="contact__foot">
+      {t.rights}, {year}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    margin-top: 2rem;
+    padding-block: clamp(4rem, 10vw, 7rem) 2.5rem;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .contact a {
+    color: inherit;
+  }
+
+  .contact a:hover {
+    color: var(--jade-soft);
+  }
+
+  :root[data-theme='dark'] .contact {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  :root[data-theme='dark'] .contact a:hover {
+    color: var(--jade);
+  }
+
+  .contact__title {
+    font-size: var(--step-3);
+    max-width: 20ch;
+  }
+
+  .contact__body {
+    margin-top: 1rem;
+    opacity: 0.8;
+  }
+
+  .contact__mail {
+    display: inline-block;
+    margin-top: 2rem;
+    font-size: clamp(1.5rem, 5.5vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.15em;
+    overflow-wrap: anywhere;
+  }
+
+  .contact__links {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    font-weight: 500;
+  }
+
+  .contact__foot {
+    margin-top: 4rem;
+    font-size: var(--step--1);
+    opacity: 0.65;
+  }
+</style>
