@@ -4,8 +4,8 @@ export const profile: Profile = {
   name: 'Bryan Gómez',
   fullName: 'Bryan René Gómez Gómez',
   role: {
-    es: 'Desarrollador fullstack, con foco en backend',
-    en: 'Fullstack developer, focused on backend',
+    es: 'Ingeniero en Ciencias y Sistemas. Desarrollador fullstack con foco en backend.',
+    en: 'Computer Science and Systems Engineer. Fullstack developer focused on backend.',
   },
   location: {
     es: 'Totonicapán, Guatemala',

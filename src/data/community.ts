@@ -52,8 +52,12 @@ export const community: Activity[] = [
     period: { es: 'Desde 2024', en: 'Since 2024' },
     points: [
       {
-        es: 'Apoyo como voluntario en la conferencia anual de tecnología del Google Developer Group de Quetzaltenango, que reúne charlas, talleres y conferencias para la comunidad de desarrolladores.',
-        en: 'I volunteer at the yearly tech conference of the Quetzaltenango Google Developer Group, which brings together talks, workshops and keynotes for the local developer community.',
+        es: 'Conferencia anual de tecnología del Google Developer Group de Quetzaltenango, con charlas, talleres y conferencias para la comunidad de desarrolladores.',
+        en: 'The yearly tech conference of the Quetzaltenango Google Developer Group, with talks, workshops and keynotes for the local developer community.',
+      },
+      {
+        es: 'Apoyo en el registro de asistentes, la logística, la atención a los speakers y los talleres.',
+        en: 'I help with attendee registration, logistics, supporting speakers and running workshops.',
       },
     ],
     link: {
@@ -63,7 +67,10 @@ export const community: Activity[] = [
   },
   {
     title: { es: 'Representante de quinto año en el CICS', en: 'Fifth-year representative, CICS' },
-    org: { es: 'Asociación de estudiantes, CUNOC', en: 'Student association, CUNOC' },
+    org: {
+      es: 'Comité de Ingeniería en Ciencias y Sistemas, CUNOC',
+      en: 'Computer Science and Systems Engineering Committee, CUNOC',
+    },
     period: { es: 'Septiembre 2022 – febrero 2024', en: 'September 2022 – February 2024' },
     points: [
       {

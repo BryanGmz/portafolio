@@ -1,4 +1,4 @@
-import type { ArchNode, Job } from './types';
+import type { Job } from './types';
 
 export const jobs: Job[] = [
   {
@@ -10,8 +10,8 @@ export const jobs: Job[] = [
     period: { es: 'Abril 2024 – hoy', en: 'April 2024 – present' },
     place: { es: 'Remoto', en: 'Remote' },
     summary: {
-      es: 'Trabajo sobre todo en Geducar, una plataforma para colegios. Diseño y desarrollo servicios del backend y también el frontend web y móvil.',
-      en: 'Most of my work is on Geducar, a platform for schools. I design and build backend services, and also the web and mobile frontend.',
+      es: 'Trabajo sobre todo en Geducar, una plataforma para colegios. Me enfoco en el backend y el diseño de su arquitectura, y también desarrollo el frontend web y móvil.',
+      en: 'Most of my work is on Geducar, a platform for schools. I focus on the backend and its architecture, and also build the web and mobile frontend.',
     },
     highlights: [
       {
@@ -72,93 +72,5 @@ export const jobs: Job[] = [
       },
     ],
     stack: ['C#', '.NET Core', 'SQL Server', 'Visual Basic', 'REST'],
-  },
-];
-
-/**
- * Nodos del diagrama de Geducar. Sin nombres internos ni código de la empresa:
- * solo las piezas y qué hago en cada una.
- */
-export const geducarNodes: ArchNode[] = [
-  {
-    id: 'apps',
-    label: { es: 'Apps web y móvil', en: 'Web and mobile apps' },
-    tech: 'Angular, Ionic',
-    body: {
-      es: 'Lo que usan los colegios. Las desarrollo con Angular para la web e Ionic para el teléfono, sobre el mismo código.',
-      en: 'What schools use. I build them with Angular for the web and Ionic for phones, on the same codebase.',
-    },
-  },
-  {
-    id: 'lb',
-    label: { es: 'Balanceadores de carga', en: 'Load balancers' },
-    tech: '',
-    body: {
-      es: 'Reparten las peticiones entre las instancias de cada servicio, así que ninguna se queda con toda la carga.',
-      en: 'They spread requests across the instances of each service, so no single one takes all the load.',
-    },
-  },
-  {
-    id: 'auth',
-    label: { es: 'Autenticación', en: 'Authentication' },
-    tech: 'OAuth, JWT',
-    body: {
-      es: 'Inicio de sesión con OAuth y tokens JWT para proteger las APIs.',
-      en: 'Sign-in with OAuth and JWT tokens to protect the APIs.',
-    },
-  },
-  {
-    id: 'services',
-    label: { es: 'Microservicios', en: 'Microservices' },
-    tech: 'NestJS, TypeScript',
-    body: {
-      es: 'Servicios separados por dominio. Aquí está la mayor parte de mi trabajo: diseñar su estructura, escribirlos y mantenerlos con principios SOLID y patrones de diseño.',
-      en: 'Services split by domain. Most of my work is here: designing their structure, writing them and keeping them maintainable with SOLID principles and design patterns.',
-    },
-  },
-  {
-    id: 'queues',
-    label: { es: 'Colas', en: 'Queues' },
-    tech: '',
-    body: {
-      es: 'Los procesos pesados se ejecutan en segundo plano, y la aplicación sigue respondiendo mientras tanto.',
-      en: 'Heavy processes run in the background, and the app keeps responding in the meantime.',
-    },
-  },
-  {
-    id: 'legacy',
-    label: { es: 'Módulos en PHP', en: 'PHP modules' },
-    tech: 'Laravel → NestJS',
-    body: {
-      es: 'Código heredado que sigue en producción. Lo mantengo y, desde septiembre de 2026, lo migro a NestJS módulo por módulo. Cada módulo se especifica primero con OpenSpec.',
-      en: 'Legacy code still in production. I maintain it and, since September 2026, migrate it to NestJS one module at a time. Each module is specified first with OpenSpec.',
-    },
-  },
-  {
-    id: 'sql',
-    label: { es: 'Bases relacionales', en: 'Relational databases' },
-    tech: 'PostgreSQL, MySQL',
-    body: {
-      es: 'Los datos estructurados de la plataforma. MySQL viene sobre todo de los módulos en PHP.',
-      en: 'The platform’s structured data. MySQL comes mostly from the PHP modules.',
-    },
-  },
-  {
-    id: 'docs',
-    label: { es: 'Documentos', en: 'Documents' },
-    tech: 'MongoDB',
-    body: {
-      es: 'Para los datos que no encajan bien en tablas.',
-      en: 'For data that doesn’t fit well in tables.',
-    },
-  },
-  {
-    id: 'search',
-    label: { es: 'Búsqueda y caché', en: 'Search and cache' },
-    tech: 'Meilisearch, Redis',
-    body: {
-      es: 'Meilisearch para buscar texto rápido dentro de la plataforma, y Redis como caché.',
-      en: 'Meilisearch for fast text search across the platform, and Redis as a cache.',
-    },
   },
 ];

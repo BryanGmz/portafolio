@@ -50,12 +50,6 @@ export interface Project {
   code?: string;
 }
 
-export interface ArchNode {
-  id: string;
-  label: Text;
-  tech: string;
-  body: Text;
-}
 
 /** Devuelve el texto en el idioma pedido; acepta texto fijo o bilingüe. */
 export function tr(value: string | Text, lang: Lang): string {

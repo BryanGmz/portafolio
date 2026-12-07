@@ -2,7 +2,7 @@ import type { Lang } from '../data/types';
 
 export const ui = {
   es: {
-    metaTitle: 'Bryan Gómez, desarrollador fullstack',
+    metaTitle: 'Bryan René Gómez Gómez, desarrollador fullstack',
     metaDescription: 'Desarrollador fullstack con foco en backend: NestJS, Java, microservicios y bases de datos. Totonicapán, Guatemala.',
     skip: 'Saltar al contenido',
     nav: { work: 'Experiencia', projects: 'Proyectos', teaching: 'Docencia', background: 'Formación', contact: 'Contacto' },
@@ -14,10 +14,6 @@ export const ui = {
     work: 'Experiencia',
     moreHighlights: 'Ver más',
     stack: 'Tecnologías',
-    geducarTitle: 'Cómo está armado Geducar',
-    geducarIntro: 'No puedo mostrar el código, pero sí cómo funciona por dentro. Toca cada pieza para ver qué hace y qué parte me toca a mí.',
-    geducarPick: 'Elige una pieza del diagrama',
-    layers: { clients: 'Clientes', edge: 'Entrada', services: 'Servicios', data: 'Datos' },
     projects: 'Proyectos',
     projectsIntro: 'Primero lo más reciente. Los proyectos en equipo indican qué parte hice yo.',
     team: 'En equipo',
@@ -37,10 +33,10 @@ export const ui = {
     languages: 'Idiomas',
     contactTitle: '¿Tienes una vacante o un proyecto en mente?',
     contactBody: 'Escríbeme al correo o por LinkedIn.',
-    rights: 'Hecho por Bryan Gómez',
+    rights: 'Bryan René Gómez Gómez',
   },
   en: {
-    metaTitle: 'Bryan Gómez, fullstack developer',
+    metaTitle: 'Bryan René Gómez Gómez, fullstack developer',
     metaDescription: 'Fullstack developer focused on backend: NestJS, Java, microservices and databases. Based in Guatemala.',
     skip: 'Skip to content',
     nav: { work: 'Experience', projects: 'Projects', teaching: 'Teaching', background: 'Background', contact: 'Contact' },
@@ -52,10 +48,6 @@ export const ui = {
     work: 'Experience',
     moreHighlights: 'Show more',
     stack: 'Stack',
-    geducarTitle: 'How Geducar is built',
-    geducarIntro: 'I can’t share the code, but I can show how it works inside. Tap each piece to see what it does and which part is mine.',
-    geducarPick: 'Pick a piece of the diagram',
-    layers: { clients: 'Clients', edge: 'Entry', services: 'Services', data: 'Data' },
     projects: 'Projects',
     projectsIntro: 'Most recent first. Team projects say which part I built.',
     team: 'Team',
@@ -75,7 +67,7 @@ export const ui = {
     languages: 'Languages',
     contactTitle: 'Have a role or a project in mind?',
     contactBody: 'Reach me by email or on LinkedIn.',
-    rights: 'Made by Bryan Gómez',
+    rights: 'Bryan René Gómez Gómez',
   },
 } as const;
 

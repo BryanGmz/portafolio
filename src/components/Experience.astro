@@ -2,7 +2,6 @@
 import type { Lang } from '../data/types';
 import { ui } from '../i18n/ui';
 import { jobs } from '../data/experience';
-import Geducar from './Geducar.astro';
 
 interface Props {
   lang: Lang;
@@ -19,7 +18,7 @@ const visible = 3;
     <h2 class="section__title">{t.work}</h2>
     <div class="jobs">
       {
-        jobs.map((job, index) => (
+        jobs.map((job) => (
           <article class="job">
             <header class="job__head">
               <h3 class="job__company">{job.company}</h3>
@@ -45,7 +44,6 @@ const visible = 3;
               </details>
             )}
             <p class="stack job__stack">{job.stack.join(', ')}</p>
-            {index === 0 && <Geducar lang={lang} />}
           </article>
         ))
       }

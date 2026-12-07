@@ -11,12 +11,16 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Nombres en una línea y apellidos en otra.
+const words = profile.fullName.split(' ');
+const half = Math.ceil(words.length / 2);
+const nameLines = [words.slice(0, half).join(' '), words.slice(half).join(' ')].filter(Boolean);
 ---
 
 <section class="hero wrap">
   <Avatar />
   <div class="hero__text">
-    <h1 class="hero__name">{profile.name}</h1>
+    <h1 class="hero__name">{nameLines.map((line) => <span>{line}</span>)}</h1>
     <p class="hero__role">{profile.role[lang]}</p>
     <p class="hero__intro">{profile.intro[lang]}</p>
     <div class="hero__actions">
@@ -45,9 +49,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   }
 
   .hero__name {
-    font-size: var(--step-hero);
-    letter-spacing: -0.035em;
-    line-height: 1;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+
+  .hero__name span {
+    display: block;
   }
 
   .hero__role {
