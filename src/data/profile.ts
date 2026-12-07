@@ -12,8 +12,8 @@ export const profile: Profile = {
     en: 'Totonicapán, Guatemala',
   },
   intro: {
-    es: 'Construyo backends con NestJS y Java: microservicios, APIs y las bases de datos que hay detrás. Hoy trabajo en Geducar, una plataforma para colegios, y antes desarrollé con .NET para el sector bancario.',
-    en: 'I build backends with NestJS and Java: microservices, APIs and the databases behind them. Today I work on Geducar, a platform for schools; before that I built .NET applications for the banking sector.',
+    es: 'Construyo backends con NestJS y Java: microservicios, APIs y las bases de datos que hay detrás. Hoy trabajo en Geducar, una plataforma para colegios, y doy el curso de Bases de Datos 1 en el CUNOC. Antes desarrollé con .NET para el sector bancario.',
+    en: 'I build backends with NestJS and Java: microservices, APIs and the databases behind them. Today I work on Geducar, a platform for schools, and teach Database Systems 1 at CUNOC. Before that I built .NET applications for the banking sector.',
   },
   photo: 'profile.jpg',
   email: 'brgg13@gmail.com',

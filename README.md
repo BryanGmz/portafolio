@@ -14,6 +14,7 @@ src/
 │   ├── profile.ts       Nombre, presentación, foto, correo, enlaces y CV
 │   ├── experience.ts    Trabajos y el diagrama de Geducar
 │   ├── projects.ts      Proyectos destacados y de la universidad
+│   ├── community.ts     Docencia, eventos y asociaciones
 │   ├── background.ts    Herramientas, estudios, certificaciones e idiomas
 │   └── types.ts         Tipos que validan el contenido
 ├── i18n/ui.ts       Textos de la interfaz (botones, títulos) en los dos idiomas
@@ -39,6 +40,8 @@ photo: 'mi-foto-nueva.jpg',
 Si pones `photo: null`, el sitio muestra tus iniciales en lugar de una foto.
 
 **Agregar un proyecto.** En `src/data/projects.ts`, copia un bloque de `featured` y cambia los datos. El orden del archivo es el orden en la página. Si fue en equipo, pon `team: true` y explica tu parte en `myPart`.
+
+**Agregar un curso, evento o asociación.** En `src/data/community.ts`, copia un bloque de `teaching` (cursos) o de `community` (eventos y asociaciones) y cambia los datos.
 
 **Actualizar el CV.** Reemplaza `public/cv/Bryan-Gomez-CV.pdf` con el nuevo archivo (mismo nombre). Para ocultar el botón, pon `cv: null` en `profile.ts`.
 

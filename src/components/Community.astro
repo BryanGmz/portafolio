@@ -1,0 +1,112 @@
+---
+import type { Lang } from '../data/types';
+import { ui } from '../i18n/ui';
+import { community, teaching, type Activity } from '../data/community';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const groups: { heading: string; items: Activity[] }[] = [
+  { heading: t.teaching, items: teaching },
+  { heading: t.community, items: community },
+];
+---
+
+<section id="docencia" class="section">
+  <div class="wrap section__grid">
+    <h2 class="section__title">{t.teachingTitle}</h2>
+    <div class="groups">
+      {
+        groups.map((group) => (
+          <div>
+            <h3 class="groups__heading">{group.heading}</h3>
+            <ul class="activities" role="list">
+              {group.items.map((a) => (
+                <li class="activity">
+                  <div class="activity__head">
+                    <p class="activity__title">{a.title[lang]}</p>
+                    <p class="activity__period">{a.period[lang]}</p>
+                  </div>
+                  <p class="activity__org">{a.org[lang]}</p>
+                  <ul class="activity__points">
+                    {a.points.map((p) => (
+                      <li>{p[lang]}</li>
+                    ))}
+                  </ul>
+                  {a.link && (
+                    <a class="activity__link" href={a.link.href}>
+                      {a.link.label[lang]}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .groups {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .groups__heading {
+    font-size: var(--step-1);
+  }
+
+  .activities {
+    list-style: none;
+    display: grid;
+    gap: 2rem;
+    margin-top: 1.25rem;
+  }
+
+  .activity {
+    max-width: 64ch;
+    padding-left: 1rem;
+    border-left: 2px solid var(--jade-soft);
+  }
+
+  .activity__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.15rem 1rem;
+  }
+
+  .activity__title {
+    font-weight: 700;
+  }
+
+  .activity__period,
+  .activity__org {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .activity__points {
+    list-style: disc;
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    padding-left: 1.1rem;
+  }
+
+  .activity__points li::marker {
+    color: var(--jade);
+  }
+
+  .activity__link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-weight: 500;
+  }
+</style>

@@ -94,8 +94,8 @@ export const featured: Project[] = [
     year: '2026',
     team: false,
     summary: {
-      es: 'Herramientas interactivas para el curso Sistemas de Bases de Datos 1 (CUNOC, USAC): álgebra relacional, normalización e inyección SQL, paso a paso.',
-      en: 'Interactive tools for the Database Systems 1 course (CUNOC, USAC): relational algebra, normalization and SQL injection, step by step.',
+      es: 'Herramientas interactivas que preparé para mis estudiantes de Sistemas de Bases de Datos 1 (CUNOC, USAC): álgebra relacional, normalización e inyección SQL, paso a paso.',
+      en: 'Interactive tools I built for my Database Systems 1 students (CUNOC, USAC): relational algebra, normalization and SQL injection, step by step.',
     },
     details: [
       {
