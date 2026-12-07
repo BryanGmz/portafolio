@@ -4,10 +4,10 @@ export const profile: Profile = {
   name: 'Bryan Gómez',
   fullName: 'Bryan René Gómez Gómez',
   role: {
-    es: 'Ingeniero de software, backend y arquitectura',
-    en: 'Software engineer, backend and architecture',
+    es: 'Ingeniero de software fullstack',
+    en: 'Fullstack software engineer',
   },
-  focus: ['NestJS', 'Java', '.NET', 'PostgreSQL'],
+  focus: ['NestJS', 'Java', 'Angular', 'PostgreSQL'],
   credentials: [
     { es: 'Ingeniero en Ciencias y Sistemas', en: 'Computer Science and Systems Engineer' },
     { es: 'Catedrático en el CUNOC', en: 'Lecturer at CUNOC' },

@@ -24,7 +24,7 @@ export interface Profile {
    */
   photo: string | null;
   email: string;
-  /** Solo aparece en el CV descargable. `null` lo oculta. */
+  /** Solo aparece en el CV privado (npm run cv:privado). `null` lo oculta también ahí. */
   phone: string | null;
   linkedin: string;
   github: string;

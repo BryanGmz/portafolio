@@ -23,11 +23,13 @@ interface Reference {
   email?: string;
 }
 
+const isPrivate = process.env.CV_PRIVATE === '1';
+
 // Las referencias solo entran en la versión privada (npm run cv:privado),
 // que lee private/references.json. Ese archivo nunca se sube a GitHub.
 const refsPath = new URL('../../private/references.json', import.meta.url);
 const references: Reference[] =
-  process.env.CV_PRIVATE === '1' && existsSync(refsPath) ? JSON.parse(readFileSync(refsPath, 'utf8')) : [];
+  isPrivate && existsSync(refsPath) ? JSON.parse(readFileSync(refsPath, 'utf8')) : [];
 
 interface Props {
   lang: Lang;
@@ -38,9 +40,10 @@ const l = cvLabels[lang];
 // Proyectos que entran al CV: los primeros tres destacados.
 const cvProjects = featured.slice(0, 3);
 const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+// El teléfono solo va en la versión privada, que no se publica.
 const contact = [
   profile.location[lang],
-  profile.phone,
+  isPrivate ? profile.phone : null,
   profile.email,
   strip(profile.linkedin),
   strip(profile.github),

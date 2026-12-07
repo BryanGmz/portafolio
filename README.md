@@ -46,7 +46,7 @@ Si pones `photo: null`, el sitio muestra tus iniciales en lugar de una foto.
 
 **Agregar un evento o asociación.** En `src/data/community.ts`, copia un bloque y cambia los datos.
 
-**El CV.** No hay que actualizarlo a mano: al publicar, el CV en PDF (español e inglés) se genera con los mismos datos de `src/data/`, así que siempre coincide con el sitio. Puedes ver la versión web en `/cv/` y `/en/cv/`. Para cambiar cuántos proyectos entran, edita `cvProjects` en `src/components/CvDocument.astro`. El teléfono solo aparece en el CV; para quitarlo, pon `phone: null` en `profile.ts`. Para ocultar el botón, pon `cv: false`.
+**El CV.** No hay que actualizarlo a mano: al publicar, el CV en PDF (español e inglés) se genera con los mismos datos de `src/data/`, así que siempre coincide con el sitio. Puedes ver la versión web en `/cv/` y `/en/cv/`. Para cambiar cuántos proyectos entran, edita `cvProjects` en `src/components/CvDocument.astro`. El teléfono no aparece en el sitio ni en el CV público, solo en la versión privada. Para ocultar el botón, pon `cv: false`.
 
 **CV con referencias (privado).** El CV público dice "Referencias disponibles a solicitud" para no publicar los datos de contacto de otras personas. Para enviar uno con referencias por correo, ejecuta en tu computadora:
 
