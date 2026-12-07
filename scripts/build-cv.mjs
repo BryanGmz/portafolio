@@ -6,7 +6,11 @@ import { extname, join, normalize } from 'node:path';
 import { chromium } from 'playwright';
 
 const BASE = '/portafolio';
-const DIST = new URL('../dist/', import.meta.url).pathname;
+const ROOT = new URL('../', import.meta.url).pathname;
+// Por defecto lee dist/ y deja los PDF en dist/cv/ (versión pública).
+// La versión privada usa otra carpeta de build y deja los PDF en cv-privado/.
+const DIST = join(ROOT, process.env.CV_DIST ?? 'dist');
+const OUT = join(ROOT, process.env.CV_OUT ?? 'dist/cv');
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css',
@@ -41,7 +45,7 @@ const server = createServer(async (req, res) => {
 
 await new Promise((resolve) => server.listen(0, resolve));
 const origin = `http://localhost:${server.address().port}`;
-await mkdir(join(DIST, 'cv'), { recursive: true });
+await mkdir(OUT, { recursive: true });
 
 const browser = await chromium.launch();
 try {
@@ -49,8 +53,8 @@ try {
     const page = await browser.newPage();
     await page.goto(`${origin}${BASE}${route}`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
-    await page.pdf({ path: join(DIST, 'cv', file), preferCSSPageSize: true, printBackground: true });
-    console.log(`CV generado: dist/cv/${file}`);
+    await page.pdf({ path: join(OUT, file), preferCSSPageSize: true, printBackground: true });
+    console.log(`CV generado: ${join(OUT, file).replace(ROOT, '')}`);
     await page.close();
   }
 } finally {

@@ -11,7 +11,7 @@ export const skills: SkillGroup[] = [
   { name: { es: 'Arquitectura', en: 'Architecture' }, items: [{ es: 'Microservicios', en: 'Microservices' }, { es: 'APIs REST', en: 'REST APIs' }, 'OAuth', 'JWT', { es: 'Colas', en: 'Queues' }, 'SOLID'] },
   { name: { es: 'Frontend', en: 'Frontend' }, items: ['Angular', 'Ionic', 'React', 'Next.js'] },
   { name: { es: 'Despliegue', en: 'Deployment' }, items: ['Vercel', 'GitHub Pages', 'Docker'] },
-  { name: { es: 'Forma de trabajo', en: 'Workflow' }, items: ['Git', 'Scrum', { es: 'OpenSpec (desarrollo guiado por especificaciones)', en: 'OpenSpec (spec-driven development)' }, 'Claude Code'] },
+  { name: { es: 'Forma de trabajo', en: 'Workflow' }, items: ['Git', 'GitHub', 'GitLab', 'Scrum', { es: 'OpenSpec (desarrollo guiado por especificaciones)', en: 'OpenSpec (spec-driven development)' }, 'Claude Code'] },
 ];
 
 export interface Study {

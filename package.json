@@ -5,7 +5,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build && node scripts/build-cv.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "cv:privado": "CV_PRIVATE=1 astro build --outDir .build-privado && CV_DIST=.build-privado CV_OUT=cv-privado node scripts/build-cv.mjs"
   },
   "repository": {
     "type": "git",
@@ -23,6 +24,7 @@
   "type": "module",
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.7",
     "playwright": "^1.63.0",
     "typescript": "^5.9.3"
   }

@@ -35,6 +35,10 @@ export const jobs: Job[] = [
         en: 'I build the web and mobile apps with Angular and Ionic, and maintain the PHP code still in production.',
       },
       {
+        es: 'Coordino con el Project Manager y el equipo los requerimientos de cada proyecto, entrego reportes de avance y cumplo los plazos acordados.',
+        en: 'I work with the Project Manager and the team on each project’s requirements, report progress regularly and meet agreed deadlines.',
+      },
+      {
         es: 'Mis primeros seis meses en la empresa trabajé con .NET Core y C#.',
         en: 'During my first six months I worked with .NET Core and C#.',
       },
@@ -73,8 +77,8 @@ export const jobs: Job[] = [
   {
     company: 'Canella S.A.',
     role: {
-      es: 'Analista programador',
-      en: 'Programmer analyst',
+      es: 'Analista programador y desarrollador de software',
+      en: 'Programmer analyst and software developer',
     },
     period: { es: 'Julio 2022 – abril 2024', en: 'July 2022 – April 2024' },
     place: { es: 'remoto', en: 'remote' },
@@ -96,8 +100,12 @@ export const jobs: Job[] = [
         en: 'Queries and data models in SQL Server.',
       },
       {
-        es: 'Refactorización de código heredado en Visual Basic.',
-        en: 'Refactoring legacy Visual Basic code.',
+        es: 'Refactorización de código heredado en Visual Basic para mejorar su calidad y mantenibilidad.',
+        en: 'Refactoring legacy Visual Basic code to improve its quality and maintainability.',
+      },
+      {
+        es: 'Levantamiento de requerimientos con el equipo para diseñar soluciones escalables.',
+        en: 'Gathering requirements with the team to design scalable solutions.',
       },
     ],
     stack: ['C#', '.NET Core', 'SQL Server', 'Visual Basic', 'REST'],

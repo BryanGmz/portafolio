@@ -13,6 +13,21 @@ import { featured } from '../data/projects';
 import { certifications, education, languages, skills } from '../data/background';
 import { community } from '../data/community';
 import { cvLabels } from '../data/cv';
+import { existsSync, readFileSync } from 'node:fs';
+
+interface Reference {
+  name: string;
+  role: { es: string; en: string };
+  org: string;
+  phone?: string;
+  email?: string;
+}
+
+// Las referencias solo entran en la versión privada (npm run cv:privado),
+// que lee private/references.json. Ese archivo nunca se sube a GitHub.
+const refsPath = new URL('../../private/references.json', import.meta.url);
+const references: Reference[] =
+  process.env.CV_PRIVATE === '1' && existsSync(refsPath) ? JSON.parse(readFileSync(refsPath, 'utf8')) : [];
 
 interface Props {
   lang: Lang;
@@ -153,6 +168,28 @@ const contact = [
         </div>
       </section>
 
+      <section class="refs">
+        <h2>{l.references}</h2>
+        {
+          references.length > 0 ? (
+            <div class="refs__grid">
+              {references.map((r) => (
+                <article class="item item--tight">
+                  <h3>{r.name}</h3>
+                  <p class="item__stack">
+                    {r.role[lang]}, {r.org}
+                  </p>
+                  <p class="item__stack">
+                    {[r.phone, r.email].filter(Boolean).map((v, i) => <span class:list={{ item__link: i > 0 }}>{v}</span>)}
+                  </p>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p>{l.referencesOnRequest}</p>
+          )
+        }
+      </section>
     </main>
   </body>
 </html>
@@ -330,6 +367,16 @@ const contact = [
 
   .skills {
     margin: 0;
+  }
+
+  .refs {
+    break-inside: avoid;
+  }
+
+  .refs__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18pt;
   }
 
   h2.spaced {

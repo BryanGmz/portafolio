@@ -3,3 +3,8 @@ dist/
 .astro/
 .env
 .DS_Store
+
+# Datos privados del CV (referencias) y PDF que los incluyen: nunca se suben.
+private/
+cv-privado/
+.build-privado/

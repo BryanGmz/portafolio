@@ -48,6 +48,26 @@ Si pones `photo: null`, el sitio muestra tus iniciales en lugar de una foto.
 
 **El CV.** No hay que actualizarlo a mano: al publicar, el CV en PDF (español e inglés) se genera con los mismos datos de `src/data/`, así que siempre coincide con el sitio. Puedes ver la versión web en `/cv/` y `/en/cv/`. Para cambiar cuántos proyectos entran, edita `cvProjects` en `src/components/CvDocument.astro`. El teléfono solo aparece en el CV; para quitarlo, pon `phone: null` en `profile.ts`. Para ocultar el botón, pon `cv: false`.
 
+**CV con referencias (privado).** El CV público dice "Referencias disponibles a solicitud" para no publicar los datos de contacto de otras personas. Para enviar uno con referencias por correo, ejecuta en tu computadora:
+
+```bash
+npm run cv:privado
+```
+
+Toma las referencias de `private/references.json` y deja los PDF en `cv-privado/`. Esas dos carpetas están en `.gitignore`, así que nunca se suben a GitHub. Si clonas el repositorio en otra computadora, crea `private/references.json` con este formato:
+
+```json
+[
+  {
+    "name": "Nombre completo",
+    "role": { "es": "Cargo", "en": "Role" },
+    "org": "Empresa o institución",
+    "phone": "+502 0000 0000",
+    "email": "correo@ejemplo.com"
+  }
+]
+```
+
 **Cambiar colores.** Están al inicio de `src/styles/global.css`, para el tema claro y el oscuro.
 
 ## Desarrollo local
