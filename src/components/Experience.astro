@@ -23,7 +23,7 @@ const visible = 3;
             <header class="job__head">
               <h3 class="job__company">{job.company}</h3>
               <p class="job__when">
-                {job.period[lang]}, {job.place[lang].toLowerCase()}
+                {job.period[lang]}, {job.place[lang]}
               </p>
               <p class="job__role">{job.role[lang]}</p>
             </header>
@@ -43,7 +43,12 @@ const visible = 3;
                 </ul>
               </details>
             )}
-            <p class="stack job__stack">{job.stack.join(', ')}</p>
+            {job.stack.length > 0 && <p class="stack job__stack">{job.stack.join(', ')}</p>}
+            {job.link && (
+              <a class="job__link" href={job.link.href}>
+                {job.link.label[lang]}
+              </a>
+            )}
           </article>
         ))
       }
@@ -73,7 +78,6 @@ const visible = 3;
 
   .job__role {
     font-weight: 500;
-    color: var(--jade);
   }
 
   @media (min-width: 40rem) {
@@ -103,7 +107,13 @@ const visible = 3;
   }
 
   .job__list li::marker {
-    color: var(--jade);
+    color: var(--muted);
+  }
+
+  .job__link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 500;
   }
 
   .job__more {

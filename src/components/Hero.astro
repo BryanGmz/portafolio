@@ -21,7 +21,12 @@ const nameLines = [words.slice(0, half).join(' '), words.slice(half).join(' ')].
   <Avatar />
   <div class="hero__text">
     <h1 class="hero__name">{nameLines.map((line) => <span>{line}</span>)}</h1>
-    <p class="hero__role">{profile.role[lang]}</p>
+    <div class="hero__title">
+      <p class="hero__role">{profile.role[lang]}</p>
+      <ul class="hero__creds" role="list">
+        {profile.credentials.map((c) => <li>{c[lang]}</li>)}
+      </ul>
+    </div>
     <p class="hero__intro">{profile.intro[lang]}</p>
     <div class="hero__actions">
       <a class="btn btn--solid" href={`mailto:${profile.email}`}>{t.writeMe}</a>
@@ -58,15 +63,31 @@ const nameLines = [words.slice(0, half).join(' '), words.slice(half).join(' ')].
     display: block;
   }
 
+  .hero__title {
+    margin-top: 1.25rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--jade);
+  }
+
   .hero__role {
-    margin-top: 0.75rem;
-    font-size: var(--step-1);
+    font-size: var(--step-2);
     font-weight: 500;
-    color: var(--jade);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    max-width: 40ch;
+  }
+
+  .hero__creds {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.5rem;
+    margin-top: 0.4rem;
+    color: var(--muted);
   }
 
   .hero__intro {
-    margin-top: 1.25rem;
+    margin-top: 1.75rem;
     max-width: 56ch;
     font-size: var(--step-1);
     line-height: 1.5;

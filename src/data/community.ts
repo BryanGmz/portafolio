@@ -9,81 +9,54 @@ export interface Activity {
   link?: { label: Text; href: string };
 }
 
-/**
- * Docencia. Para agregar otro curso, copia el bloque y cambia los datos.
- */
-export const teaching: Activity[] = [
-  {
-    title: {
-      es: 'Catedrático de Sistemas de Bases de Datos 1',
-      en: 'Lecturer, Database Systems 1',
-    },
-    org: {
-      es: 'Centro Universitario de Occidente (CUNOC), USAC',
-      en: 'Centro Universitario de Occidente (CUNOC), USAC',
-    },
-    period: { es: 'Desde el segundo semestre de 2026', en: 'Since the second semester of 2026' },
-    points: [
-      {
-        es: 'Doy las clases magistrales y los laboratorios del curso.',
-        en: 'I teach the course lectures and its labs.',
-      },
-      {
-        es: 'Diseño las prácticas y los proyectos, y los califico.',
-        en: 'I design the assignments and projects, and grade them.',
-      },
-      {
-        es: 'Preparo el material del curso, incluidas herramientas interactivas para practicar álgebra relacional, normalización e inyección SQL.',
-        en: 'I prepare the course material, including interactive tools to practice relational algebra, normalization and SQL injection.',
-      },
-    ],
-    link: {
-      label: { es: 'Ver el material del curso', en: 'See the course material' },
-      href: 'https://bryangmz.github.io/database-systems-1/',
-    },
-  },
-];
-
-/** Comunidad: eventos y organizaciones. */
+/** Comunidad: eventos y organizaciones. Para agregar una, copia un bloque. */
 export const community: Activity[] = [
   {
     title: { es: 'Voluntario en DevFest Xela', en: 'Volunteer at DevFest Xela' },
     org: { es: 'GDG Xela, Quetzaltenango', en: 'GDG Xela, Quetzaltenango' },
-    period: { es: 'Desde 2024', en: 'Since 2024' },
+    period: { es: '2024 – hoy', en: '2024 – present' },
     points: [
       {
-        es: 'Conferencia anual de tecnología del Google Developer Group de Quetzaltenango, con charlas, talleres y conferencias para la comunidad de desarrolladores.',
-        en: 'The yearly tech conference of the Quetzaltenango Google Developer Group, with talks, workshops and keynotes for the local developer community.',
+        es: 'DevFest Xela es la conferencia anual de tecnología del Google Developer Group de Quetzaltenango, con charlas, talleres y conferencias para la comunidad de desarrolladores de la región.',
+        en: 'DevFest Xela is the yearly tech conference of the Quetzaltenango Google Developer Group, with talks, workshops and keynotes for the region’s developer community.',
       },
       {
-        es: 'Apoyo en el registro de asistentes, la logística, la atención a los speakers y los talleres.',
-        en: 'I help with attendee registration, logistics, supporting speakers and running workshops.',
+        es: 'Apoyo en el registro de asistentes y en la logística del evento.',
+        en: 'I help with attendee registration and event logistics.',
+      },
+      {
+        es: 'Acompaño a los speakers durante el evento y apoyo en los talleres.',
+        en: 'I look after the speakers during the event and help run the workshops.',
       },
     ],
     link: {
-      label: { es: 'GDG Xela', en: 'GDG Xela' },
+      label: { es: 'Conocer GDG Xela', en: 'About GDG Xela' },
       href: 'https://gdg.community.dev/gdg-xela/',
     },
   },
   {
-    title: { es: 'Representante de quinto año en el CICS', en: 'Fifth-year representative, CICS' },
+    title: { es: 'Representante de quinto año', en: 'Fifth-year representative' },
     org: {
-      es: 'Comité de Ingeniería en Ciencias y Sistemas, CUNOC',
-      en: 'Computer Science and Systems Engineering Committee, CUNOC',
+      es: 'Comité de Ingeniería en Ciencias y Sistemas (CICS), CUNOC',
+      en: 'Computer Science and Systems Engineering Committee (CICS), CUNOC',
     },
     period: { es: 'Septiembre 2022 – febrero 2024', en: 'September 2022 – February 2024' },
     points: [
       {
-        es: 'Encargado de relaciones públicas y, después, de actividades sociales.',
-        en: 'In charge of public relations and, later, of social events.',
+        es: 'Formé parte del comité desde que se conformó por elecciones en septiembre de 2022, representando a los estudiantes de quinto año.',
+        en: 'I joined the committee when it was elected in September 2022, representing fifth-year students.',
       },
       {
-        es: 'Apoyé en el desarrollo del portal de la asociación para los estudiantes de ingeniería.',
-        en: 'I helped build the association’s portal for engineering students.',
+        es: 'Fui encargado de relaciones públicas y después de actividades sociales, en ambos casos junto con otro compañero.',
+        en: 'I was in charge of public relations and later of social events, each time alongside another member.',
+      },
+      {
+        es: 'Apoyé en el desarrollo de CICS App, el portal del comité para los estudiantes de ingeniería.',
+        en: 'I helped build CICS App, the committee’s portal for engineering students.',
       },
     ],
     link: {
-      label: { es: 'cics.cunoc.edu.gt', en: 'cics.cunoc.edu.gt' },
+      label: { es: 'Ver CICS App', en: 'See CICS App' },
       href: 'https://cics.cunoc.edu.gt/',
     },
   },

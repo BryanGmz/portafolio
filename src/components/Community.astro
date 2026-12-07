@@ -1,7 +1,7 @@
 ---
 import type { Lang } from '../data/types';
 import { ui } from '../i18n/ui';
-import { community, teaching, type Activity } from '../data/community';
+import { community } from '../data/community';
 
 interface Props {
   lang: Lang;
@@ -9,69 +9,46 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang];
-const groups: { heading: string; items: Activity[] }[] = [
-  { heading: t.teaching, items: teaching },
-  { heading: t.community, items: community },
-];
 ---
 
-<section id="docencia" class="section">
+<section id="comunidad" class="section">
   <div class="wrap section__grid">
-    <h2 class="section__title">{t.teachingTitle}</h2>
-    <div class="groups">
+    <h2 class="section__title">{t.community}</h2>
+    <ul class="activities" role="list">
       {
-        groups.map((group) => (
-          <div>
-            <h3 class="groups__heading">{group.heading}</h3>
-            <ul class="activities" role="list">
-              {group.items.map((a) => (
-                <li class="activity">
-                  <div class="activity__head">
-                    <p class="activity__title">{a.title[lang]}</p>
-                    <p class="activity__period">{a.period[lang]}</p>
-                  </div>
-                  <p class="activity__org">{a.org[lang]}</p>
-                  <ul class="activity__points">
-                    {a.points.map((p) => (
-                      <li>{p[lang]}</li>
-                    ))}
-                  </ul>
-                  {a.link && (
-                    <a class="activity__link" href={a.link.href}>
-                      {a.link.label[lang]}
-                    </a>
-                  )}
-                </li>
+        community.map((a) => (
+          <li class="activity">
+            <div class="activity__head">
+              <h3 class="activity__title">{a.title[lang]}</h3>
+              <p class="activity__period">{a.period[lang]}</p>
+            </div>
+            <p class="activity__org">{a.org[lang]}</p>
+            <ul class="activity__points">
+              {a.points.map((p) => (
+                <li>{p[lang]}</li>
               ))}
             </ul>
-          </div>
+            {a.link && (
+              <a class="activity__link" href={a.link.href}>
+                {a.link.label[lang]}
+              </a>
+            )}
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </section>
 
 <style>
-  .groups {
+  .activities {
+    list-style: none;
     display: grid;
     gap: 3rem;
   }
 
-  .groups__heading {
-    font-size: var(--step-1);
-  }
-
-  .activities {
-    list-style: none;
-    display: grid;
-    gap: 2rem;
-    margin-top: 1.25rem;
-  }
-
   .activity {
     max-width: 64ch;
-    padding-left: 1rem;
-    border-left: 2px solid var(--jade-soft);
   }
 
   .activity__head {
@@ -83,7 +60,7 @@ const groups: { heading: string; items: Activity[] }[] = [
   }
 
   .activity__title {
-    font-weight: 700;
+    font-size: var(--step-1);
   }
 
   .activity__period,
@@ -92,21 +69,25 @@ const groups: { heading: string; items: Activity[] }[] = [
     font-size: var(--step--1);
   }
 
+  .activity__org {
+    margin-top: 0.2rem;
+  }
+
   .activity__points {
     list-style: disc;
     display: grid;
-    gap: 0.4rem;
-    margin-top: 0.75rem;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
     padding-left: 1.1rem;
   }
 
   .activity__points li::marker {
-    color: var(--jade);
+    color: var(--muted);
   }
 
   .activity__link {
     display: inline-block;
-    margin-top: 0.75rem;
+    margin-top: 0.9rem;
     font-weight: 500;
   }
 </style>

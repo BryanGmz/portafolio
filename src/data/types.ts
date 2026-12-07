@@ -12,6 +12,8 @@ export interface Profile {
   name: string;
   fullName: string;
   role: Text;
+  /** Títulos y cargos que se muestran debajo del rol. */
+  credentials: Text[];
   location: Text;
   intro: Text;
   /**
@@ -34,6 +36,7 @@ export interface Job {
   summary: Text;
   highlights: Text[];
   stack: string[];
+  link?: { label: Text; href: string };
 }
 
 export interface Project {

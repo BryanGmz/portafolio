@@ -8,7 +8,7 @@ export const jobs: Job[] = [
       en: 'Fullstack developer, backend and architecture',
     },
     period: { es: 'Abril 2024 – hoy', en: 'April 2024 – present' },
-    place: { es: 'Remoto', en: 'Remote' },
+    place: { es: 'remoto', en: 'remote' },
     summary: {
       es: 'Trabajo sobre todo en Geducar, una plataforma para colegios. Me enfoco en el backend y el diseño de su arquitectura, y también desarrollo el frontend web y móvil.',
       en: 'Most of my work is on Geducar, a platform for schools. I focus on the backend and its architecture, and also build the web and mobile frontend.',
@@ -42,13 +42,42 @@ export const jobs: Job[] = [
     stack: ['NestJS', 'TypeScript', 'Angular', 'Ionic', 'PHP/Laravel', 'PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Meilisearch', '.NET Core'],
   },
   {
+    company: 'CUNOC, USAC',
+    role: { es: 'Catedrático', en: 'Lecturer' },
+    period: { es: '2026 – hoy', en: '2026 – present' },
+    place: { es: 'Quetzaltenango', en: 'Quetzaltenango' },
+    summary: {
+      es: 'Doy clases en la carrera de Ingeniería en Ciencias y Sistemas del Centro Universitario de Occidente. Hoy imparto Sistemas de Bases de Datos 1.',
+      en: 'I teach in the Computer Science and Systems Engineering program at Centro Universitario de Occidente. I currently teach Database Systems 1.',
+    },
+    highlights: [
+      {
+        es: 'Doy las clases magistrales y los laboratorios del curso.',
+        en: 'I teach the course lectures and its labs.',
+      },
+      {
+        es: 'Diseño las prácticas y los proyectos de laboratorio, y los califico.',
+        en: 'I design the lab assignments and projects, and grade them.',
+      },
+      {
+        es: 'Preparo el material del curso, incluidas herramientas interactivas para practicar álgebra relacional, normalización y seguridad en bases de datos.',
+        en: 'I prepare the course material, including interactive tools to practice relational algebra, normalization and database security.',
+      },
+    ],
+    stack: [],
+    link: {
+      label: { es: 'Ver el material del curso', en: 'See the course material' },
+      href: 'https://bryangmz.github.io/database-systems-1/',
+    },
+  },
+  {
     company: 'Canella S.A.',
     role: {
       es: 'Analista programador',
       en: 'Programmer analyst',
     },
     period: { es: 'Julio 2022 – abril 2024', en: 'July 2022 – April 2024' },
-    place: { es: 'Remoto', en: 'Remote' },
+    place: { es: 'remoto', en: 'remote' },
     summary: {
       es: 'Desarrollé aplicaciones web para Banco Industrial, cliente de Canella, en un equipo que trabajaba con Scrum.',
       en: 'I built web applications for Banco Industrial, a Canella client, in a team that worked with Scrum.',
