@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && node scripts/build-cv.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -23,6 +23,7 @@
   "type": "module",
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "playwright": "^1.63.0",
     "typescript": "^5.9.3"
   }
 }

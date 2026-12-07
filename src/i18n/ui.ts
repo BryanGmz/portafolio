@@ -42,7 +42,7 @@ export const ui = {
     switchLangLabel: 'View the site in Spanish',
     themeLabel: 'Switch between light and dark theme',
     writeMe: 'Email me',
-    downloadCv: 'Download CV (Spanish)',
+    downloadCv: 'Download CV',
     work: 'Experience',
     moreHighlights: 'Show more',
     stack: 'Stack',

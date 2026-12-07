@@ -3,6 +3,7 @@ import type { Lang } from '../data/types';
 import { ui } from '../i18n/ui';
 import { profile } from '../data/profile';
 import Avatar from './Avatar.astro';
+import { cvFile } from '../data/cv';
 
 interface Props {
   lang: Lang;
@@ -22,7 +23,10 @@ const nameLines = [words.slice(0, half).join(' '), words.slice(half).join(' ')].
   <div class="hero__text">
     <h1 class="hero__name">{nameLines.map((line) => <span>{line}</span>)}</h1>
     <div class="hero__title">
-      <p class="hero__role">{profile.role[lang]}</p>
+      <p class="hero__role">
+        <span>{profile.role[lang]}</span>
+        <span class="hero__focus">{profile.focus.join(' · ')}</span>
+      </p>
       <ul class="hero__creds" role="list">
         {profile.credentials.map((c) => <li>{c[lang]}</li>)}
       </ul>
@@ -32,7 +36,7 @@ const nameLines = [words.slice(0, half).join(' '), words.slice(half).join(' ')].
       <a class="btn btn--solid" href={`mailto:${profile.email}`}>{t.writeMe}</a>
       {
         profile.cv && (
-          <a class="btn" href={`${base}/${profile.cv}`} download>
+          <a class="btn" href={`${base}/cv/${cvFile(lang)}`} download>
             {t.downloadCv}
           </a>
         )
@@ -64,25 +68,48 @@ const nameLines = [words.slice(0, half).join(' '), words.slice(half).join(' ')].
   }
 
   .hero__title {
-    margin-top: 1.25rem;
-    padding-left: 1rem;
-    border-left: 3px solid var(--jade);
+    margin-top: 1.1rem;
   }
 
   .hero__role {
-    font-size: var(--step-2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0;
+    font-size: 1.1875rem;
     font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    max-width: 40ch;
+    line-height: 1.35;
+  }
+
+  .hero__focus {
+    color: var(--jade);
+    font-weight: 400;
+  }
+
+  /* Separador como en el CV; en pantallas angostas la tecnología baja de línea. */
+  @media (min-width: 72rem) {
+    .hero__role > span:first-child::after {
+      content: '';
+      display: inline-block;
+      width: 1px;
+      height: 1em;
+      margin-inline: 0.85rem;
+      background: var(--line);
+      vertical-align: -0.12em;
+    }
+  }
+
+  @media (max-width: 71.99rem) {
+    .hero__focus {
+      flex-basis: 100%;
+    }
   }
 
   .hero__creds {
     list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.15rem 1.5rem;
-    margin-top: 0.4rem;
+    display: grid;
+    gap: 0.1rem;
+    margin-top: 0.9rem;
     color: var(--muted);
   }
 

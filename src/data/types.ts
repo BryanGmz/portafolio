@@ -12,6 +12,8 @@ export interface Profile {
   name: string;
   fullName: string;
   role: Text;
+  /** Tecnologías principales que acompañan al rol, como en el CV. */
+  focus: string[];
   /** Títulos y cargos que se muestran debajo del rol. */
   credentials: Text[];
   location: Text;
@@ -22,10 +24,12 @@ export interface Profile {
    */
   photo: string | null;
   email: string;
+  /** Solo aparece en el CV descargable. `null` lo oculta. */
+  phone: string | null;
   linkedin: string;
   github: string;
-  /** Ruta a un PDF dentro de public/. `null` oculta el botón. */
-  cv: string | null;
+  /** true genera el CV en PDF (español e inglés) a partir de estos datos y muestra el botón. */
+  cv: boolean;
 }
 
 export interface Job {

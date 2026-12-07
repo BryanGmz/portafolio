@@ -7,6 +7,7 @@ export const profile: Profile = {
     es: 'Desarrollador fullstack con foco en backend',
     en: 'Fullstack developer focused on backend',
   },
+  focus: ['NestJS', 'Node.js', 'TypeScript', 'PostgreSQL'],
   credentials: [
     { es: 'Ingeniero en Ciencias y Sistemas', en: 'Computer Science and Systems Engineer' },
     { es: 'Catedrático en el CUNOC', en: 'Lecturer at CUNOC' },
@@ -21,7 +22,8 @@ export const profile: Profile = {
   },
   photo: 'profile.jpg',
   email: 'brgg13@gmail.com',
+  phone: '+502 4843-8764',
   linkedin: 'https://www.linkedin.com/in/brgg13/',
   github: 'https://github.com/BryanGmz',
-  cv: 'cv/Bryan-Gomez-CV.pdf',
+  cv: true,
 };
